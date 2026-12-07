@@ -1,3 +1,7 @@
+import { Link, Route, Routes } from 'react-router';
+
+import { Sprint1Dashboard } from './sprints/sprint-1-evidence-dashboard/Sprint1Dashboard.jsx';
+
 const EXERCISES = [
   'Exercise 0.1: Pure useReducer và Split Context',
   'Exercise 0.2: Phân trang suy ra (zero-effect) và responsive',
@@ -9,17 +13,34 @@ const EXERCISES = [
   'Exercise 3.2: WebMCP consent, llms.txt',
 ];
 
-function App() {
+function Home() {
   return (
     <main>
       <h1>Lab 5 - 24520180</h1>
       <p>Các exercise nằm trong src/exercises, server/exercises.</p>
+      <nav aria-label="Các sprint">
+        <ul>
+          <li>
+            <Link to="/sprint-1">Sprint 1: Evidence Dashboard</Link>
+          </li>
+        </ul>
+      </nav>
       <ul>
         {EXERCISES.map((title) => (
           <li key={title}>{title}</li>
         ))}
       </ul>
     </main>
+  );
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/sprint-1" element={<Sprint1Dashboard />} />
+      <Route path="*" element={<Home />} />
+    </Routes>
   );
 }
 
