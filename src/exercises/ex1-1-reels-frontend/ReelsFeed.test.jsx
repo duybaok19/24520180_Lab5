@@ -1,9 +1,11 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import process from 'node:process';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 
 import { ReelsFeed } from './ReelsFeed.jsx';
 import { SAMPLE_REELS } from './reelsData.js';
-import reelsCss from './Reels.css?raw';
 
 class FakeIO {
   static instances = [];
@@ -106,6 +108,14 @@ describe('ReelsFeed', () => {
 });
 
 // ---- Hợp đồng CSS -------------------------------------------------------
+// Vitest thay mọi file CSS (kể cả import ?raw) bằng chuỗi rỗng, còn
+// import.meta.url trong môi trường jsdom không phải địa chỉ file://.
+// Nên đọc file từ đĩa theo đường dẫn tính từ thư mục gốc dự án.
+const reelsCss = readFileSync(
+  resolve(process.cwd(), 'src/exercises/ex1-1-reels-frontend/Reels.css'),
+  'utf8',
+);
+
 // Rule gốc là rule nằm ngoài @media. Khối @media đòi đóng ngoặc ở đầu dòng.
 const baseCss = reelsCss.replace(/@media[^{]*\{[\s\S]*?\n\}/g, '');
 
@@ -180,7 +190,7 @@ describe('Reels.css contract', () => {
     expect(declares(body, 'transform', 'none')).toBe(true);
   });
 
-   it('không sử dụng react-ticker hoặc !important', () => {
+  it('không sử dụng react-ticker hoặc !important', () => {
     expect(reelsCss.trim()).not.toBe('');
     expect(reelsCss).not.toMatch(/react-ticker/i);
     expect(reelsCss).not.toContain('!important');
