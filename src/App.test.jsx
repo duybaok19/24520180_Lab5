@@ -1,0 +1,56 @@
+import { describe, it, expect, afterEach } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router';
+
+import App from './App.jsx';
+
+afterEach(() => {
+  delete document.documentElement.dataset.theme;
+});
+
+function renderAt(path) {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
+  );
+}
+
+describe('App routes', () => {
+  it('home lists the exercises and links to the sprint 1 dashboard', () => {
+    renderAt('/');
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Lab 5 - 24520180' }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole('listitem').length).toBeGreaterThanOrEqual(8);
+    expect(
+      screen.getByRole('link', { name: 'Sprint 1: Evidence Dashboard' }),
+    ).toHaveAttribute('href', '/sprint-1');
+  });
+
+  it('renders the evidence dashboard at /sprint-1', () => {
+    renderAt('/sprint-1');
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Kho bằng chứng kỹ thuật' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Kho bằng chứng' })).toBeInTheDocument();
+    expect(screen.getAllByRole('main')).toHaveLength(1);
+  });
+
+  it('navigates from home to the dashboard by clicking the link', async () => {
+    const user = userEvent.setup();
+    renderAt('/');
+
+    await user.click(
+      screen.getByRole('link', { name: 'Sprint 1: Evidence Dashboard' }),
+    );
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Kho bằng chứng kỹ thuật' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText('Lab 5 - 24520180')).not.toBeInTheDocument();
+  });
+});
