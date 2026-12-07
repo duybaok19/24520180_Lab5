@@ -1,3 +1,4 @@
+import './dashboard.css';
 import { ThemeToggle } from '../../exercises/ex0-1-split-context/ThemeToggle.jsx';
 
 export function AppShell({ children }) {
