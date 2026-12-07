@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { EndorseButton } from '../../sprints/sprint-2-endorse/EndorseButton.jsx';
 
 export function ReelCard({ reel }) {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -113,6 +114,10 @@ export function ReelCard({ reel }) {
       >
         Phát video
       </button>
+
+      <div className="reel-endorse">
+        <EndorseButton reelId={reel._id} initialCount={reel.endorsements} />
+      </div>
 
       {hasError && <p role="status">Không tải được video</p>}
     </article>
