@@ -1,5 +1,7 @@
 import { Link, Route, Routes } from 'react-router';
 
+import { SAMPLE_REELS } from './exercises/ex1-1-reels-frontend/reelsData.js';
+import { ReelsFeed } from './exercises/ex1-1-reels-frontend/ReelsFeed.jsx';
 import { Sprint1Dashboard } from './sprints/sprint-1-evidence-dashboard/Sprint1Dashboard.jsx';
 
 const EXERCISES = [
@@ -18,10 +20,13 @@ function Home() {
     <main>
       <h1>Lab 5 - 24520180</h1>
       <p>Các exercise nằm trong src/exercises, server/exercises.</p>
-      <nav aria-label="Các sprint">
+      <nav aria-label="Các sprint và demo">
         <ul>
           <li>
             <Link to="/sprint-1">Sprint 1: Evidence Dashboard</Link>
+          </li>
+          <li>
+            <Link to="/reels">Demo Exercise 1.1: Reels</Link>
           </li>
         </ul>
       </nav>
@@ -39,6 +44,7 @@ function App() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/sprint-1" element={<Sprint1Dashboard />} />
+      <Route path="/reels" element={<ReelsFeed reels={SAMPLE_REELS} />} />
       <Route path="*" element={<Home />} />
     </Routes>
   );
