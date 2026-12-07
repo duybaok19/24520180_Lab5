@@ -1,4 +1,4 @@
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
@@ -7,6 +7,7 @@ import App from './App.jsx';
 
 afterEach(() => {
   delete document.documentElement.dataset.theme;
+  vi.unstubAllGlobals();
 });
 
 function renderAt(path) {
@@ -52,5 +53,30 @@ describe('App routes', () => {
       screen.getByRole('heading', { level: 1, name: 'Kho bằng chứng kỹ thuật' }),
     ).toBeInTheDocument();
     expect(screen.queryByText('Lab 5 - 24520180')).not.toBeInTheDocument();
+  });
+
+  it('renders the reels feed at /reels', () => {
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        observe() {}
+        disconnect() {}
+      },
+    );
+
+    renderAt('/reels');
+
+    expect(
+      screen.getByRole('region', { name: 'Danh sách reel' }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole('article')).toHaveLength(6);
+  });
+
+  it('home links to the reels demo', () => {
+    renderAt('/');
+
+    expect(
+      screen.getByRole('link', { name: 'Demo Exercise 1.1: Reels' }),
+    ).toHaveAttribute('href', '/reels');
   });
 });
