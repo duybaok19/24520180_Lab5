@@ -1,0 +1,102 @@
+.reels-feed {
+  height: 100dvh;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  background: #000;
+}
+
+.reels-feed:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -3px;
+}
+
+.reel-card {
+  position: relative;
+  height: 100dvh;
+  scroll-snap-align: start;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+}
+
+.reel-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reel-card h2,
+.ticker,
+.reel-card button,
+.reel-card p[role='status'] {
+  position: absolute;
+  left: 1rem;
+  z-index: 1;
+  max-width: calc(100% - 2rem);
+  padding: 0.75rem 1rem;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+}
+
+.reel-card h2 {
+  bottom: 8rem;
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.ticker {
+  bottom: 5rem;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 1rem;
+}
+
+.ticker-track {
+  display: inline-flex;
+  gap: 2rem;
+  padding-right: 2rem;
+  animation: marquee 12s linear infinite;
+  will-change: transform;
+}
+
+.reel-card button {
+  bottom: 1rem;
+  min-width: 44px;
+  min-height: 44px;
+  border: 2px solid #fff;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.reel-card button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #000;
+}
+
+.reel-card p[role='status'] {
+  bottom: 12rem;
+  margin: 0;
+  font-size: 1rem;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+    transform: none;
+  }
+}

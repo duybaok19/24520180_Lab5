@@ -1,3 +1,4 @@
+import './Reels.css';
 import { ReelCard } from './ReelCard.jsx';
 
 export function ReelsFeed({ reels }) {
