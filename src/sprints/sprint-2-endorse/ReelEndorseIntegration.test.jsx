@@ -1,8 +1,8 @@
+import { ReelsFeed } from '../../exercises/ex1-1-reels-frontend/ReelsFeed.jsx';
+import { SAMPLE_REELS } from '../../exercises/ex1-1-reels-frontend/reelsData.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { ReelsFeed } from '../ex1-1-reels-frontend/ReelsFeed.jsx';
-import { SAMPLE_REELS } from '../ex1-1-reels-frontend/reelsData.js';
 import { endorseReel } from './endorseApi.js';
 
 vi.mock('./endorseApi.js', () => ({
