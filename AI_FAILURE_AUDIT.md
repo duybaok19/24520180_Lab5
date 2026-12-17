@@ -1,7 +1,7 @@
 # AI_FAILURE_AUDIT - Lab 5
 
 Sinh viên: Phan Lê Duy Bảo - MSSV 24520180
-Phạm vi: Exercise 0.1, 0.2, 1.1, 1.2 và Sprint 1, Sprint 2 (phần đã hoàn thành đến thời điểm nộp).
+Phạm vi: Exercise 0.1 đến 3.2, Sprint 1 đến 3 và Homework 1 đến 3.
 
 Quy trình: mỗi file test và code do AI viết đều được đọc lại, chạy, rồi kiểm tra bằng đột biến (cố ý phá code để xem test có đỏ không). Tài liệu này ghi lại những chỗ AI hoặc hướng dẫn trong quá trình làm sai, cách phát hiện, cách sửa và quy tắc rút ra.
 
@@ -27,6 +27,16 @@ Quy trình: mỗi file test và code do AI viết đều được đọc lại, 
 | 16 | Sprint 2 | Test bấm đôi chỉ đi qua nút `disabled`, `clearAllMocks` rò implementation | Output của ChatGPT | Trung bình |
 | 17 | Sprint 2 | Import sai kiểu (`default` thay vì named), test gọi `getByRole('article')` lồng nhau | Output của ChatGPT | Trung bình |
 | 18 | Sprint 2 | Sai đường dẫn tương đối, thêm import mới nhưng quên xóa import cũ | Hướng dẫn của reviewer và thao tác dán | Thấp |
+| 19 | Ex 3.1, 3.2, HW2 | Tài liệu WebMCP trong slide đã lỗi thời (`navigator.modelContext`, `parameters`, `unregisterTool`, `requestUserInteraction({...})`) | Slide và AI | Cao |
+| 20 | Ex 3.2, HW1 | Tham số mặc định nuốt `undefined` trong hàm dựng test (`makePost({ token: undefined })`, `build({ trustProxy: undefined })`) | Output của AI | Trung bình |
+| 21 | Ex 3.1 | Test thiếu biên độ dài 60 ký tự sau `trim()`; ước lượng số test đỏ sai (14 so với 19 thực tế) | Output của AI | Thấp |
+| 22 | Sprint 3 | Nút và ô nhập không có màu chữ rõ ràng nên chữ vô hình trên nền tối | Output của ChatGPT | Trung bình |
+| 23 | HW1 | Chữ ký ủng hộ trùng: `ip + uid` không có dấu phân cách, phụ thuộc IP, cần `trust proxy` sau Render | Thiết kế của AI | Trung bình |
+| 24 | HW1 | Test trang thiếu bấm đôi cùng một tick và key ổn định; đột biến sống sót | Output của AI | Trung bình |
+| 25 | HW2 | Test "xanh giả": đột biến `>=` ở biên 0 giây và bỏ `\t` khỏi bộ lọc ký tự điều khiển đều sống sót | Output của AI | Trung bình |
+| 26 | HW2 | `react-hooks/refs` chặn đọc ref khi render, `no-unused-vars` chặn `_ignored`; phải đổi sang `useState` khởi tạo lười và `delete` | Output của AI | Thấp |
+| 27 | HW3 | Test Escape xanh giả: nút bật drawer vốn đã giữ focus nên bỏ lệnh `focus()` vẫn đỗ | Output của AI | Trung bình |
+| 28 | Ex 2.1, 2.2 | Hạn chế đã biết, chưa sửa: không có resume token cho Change Stream, kênh Pusher công khai (chưa có endpoint auth), StrictMode tạo thêm một dòng WebSocket "Finished" khi chạy dev | Thiết kế | Trung bình |
 
 Nhận xét chung: nhóm lỗi nguy hiểm nhất là test "xanh giả", tức test vẫn đỗ khi code sai (mục 2, 6, 8, 13, 15). Lỗi cú pháp hay import sai thì tự lộ ngay khi chạy, còn test xanh giả chỉ lộ khi chủ động phá code.
 
@@ -125,6 +135,52 @@ Nhận xét chung: nhóm lỗi nguy hiểm nhất là test "xanh giả", tức t
 - Cách sửa: sửa lại hai dòng import, đảm bảo mỗi tên chỉ được khai báo một lần; commit riêng `test: fix import paths in endorse integration test`.
 - Quy tắc: tính đường dẫn tương đối từ vị trí file đang viết.
 
+### 19. WebMCP - API trong slide đã lỗi thời
+- Lỗi: slide dùng `navigator.modelContext`, `parameters`, `unregisterTool` và `requestUserInteraction({ type, prompt })`. Tài liệu Chrome hiện tại dùng `document.modelContext` (navigator bị bỏ dần), `inputSchema`, `annotations.readOnlyHint`, hủy đăng ký bằng `AbortSignal` và `requestUserInteraction(callback)`.
+- Cách sửa: kiểm tra tài liệu hiện hành trước khi viết, dùng `document.modelContext ?? navigator.modelContext`, ghi rõ khác biệt trong README của Ex 3.1, 3.2 và HW2.
+- Quy tắc: API ở bản preview phải đối chiếu tài liệu mới nhất, không tin slide hay trí nhớ của AI.
+
+### 20. Tham số mặc định nuốt `undefined`
+- Lỗi: hàm dựng test dùng `{ token = 'x' } = {}` nên `makePost({ token: undefined })` vẫn nhận giá trị mặc định, test "không có token" xanh giả. Lặp lại ở `build({ trustProxy: undefined })` (bắt được trước khi commit).
+- Cách sửa: dùng `'token' in options`, commit `test: fix undefined token case in support message test`.
+- Quy tắc: muốn truyền `undefined` có chủ ý thì không dùng tham số mặc định.
+
+### 21. Ex 3.1 - Thiếu biên 60 ký tự
+- Lỗi: không có test đo độ dài sau `trim()`; số test đỏ dự đoán sai (14), thực tế 19.
+- Cách sửa: thêm test "measures the 60-character limit after trimming"; luôn ghi số đỏ thật vào commit.
+
+### 22. Sprint 3 - Chữ nút vô hình
+- Lỗi: `.sprint-3 button` không đặt `color` và `background-color` nên chữ trùng nền tối của trình duyệt.
+- Cách sửa: đặt màu tường minh, commit `fix: set explicit button colors on the sprint 3 page`.
+- Quy tắc: luôn đặt cặp màu chữ và nền cùng nhau; HW3 có test độ tương phản cho các cặp màu.
+
+### 23. HW1 - Chữ ký ủng hộ trùng
+- Rủi ro: `voterHash = sha256(ip + uid)` ghép chuỗi không có dấu phân cách và phụ thuộc IP (đổi mạng thì ký lại được). Sau proxy Render, `req.ip` là IP của proxy nếu không bật `trust proxy`.
+- Cách xử lý: chỉ mục duy nhất `{ reelId, voterHash }`, chèn chữ ký trước rồi mới `$inc`, 409 khi trùng, hoàn tác khi `$inc` lỗi; thêm biến `TRUST_PROXY`. Hạn chế (dấu phân cách, IP) được ghi nhận, chưa đổi vì README contract đã chốt công thức.
+
+### 24. HW1 - Đột biến sống sót
+- Lỗi: test trang ban đầu thiếu bấm đôi trong cùng một `act` và kiểm tra key ổn định; hai đột biến vẫn xanh.
+- Cách sửa: commit `test: cover double click and stable keys in homework 1 page`, chạy lại đột biến.
+
+### 25. HW2 - Biên 0 giây và ký tự tab
+- Lỗi: đột biến `deltaSeconds >= 0` và bỏ `code === 9` (tab) vẫn xanh.
+- Cách sửa: thêm test khoảng cách 0 giây và test giữ tab nhưng bỏ `\r`, `DEL`; cả hai đột biến bị diệt.
+
+### 26. HW2 - Quy tắc lint của React 19
+- Lỗi: bộ đếm bằng `useRef` bị `react-hooks/refs` chặn khi truyền vào `useMemo`; `_ignored` bị `no-unused-vars`.
+- Cách sửa: bộ đếm trong `useState` khởi tạo lười, bỏ `$schema` bằng `delete`.
+
+### 27. HW3 - Test Escape xanh giả
+- Lỗi: test mở drawer bằng cách bấm nút toggle nên focus vốn đã ở nút đó; bỏ lệnh `focus()` vẫn đỗ.
+- Cách sửa: chuyển focus sang nút phòng trước khi nhấn Escape; đột biến bị diệt (commit `test: move focus away before checking escape focus return`).
+
+### 28. Hạn chế đã biết
+- Change Stream không lưu resume token: tin nhắn phát sinh khi server tạm ngắt sẽ không được đẩy lại.
+- Kênh Pusher là kênh công khai, chưa có endpoint xác thực kênh; bảo vệ nằm ở API có token Firebase.
+- Ở chế độ dev, `StrictMode` mount, cleanup rồi mount lại nên có một dòng WebSocket "Finished"; chỉ một kết nối còn sống.
+- Dữ liệu mẫu hoàn toàn hư cấu.
+- Thư viện `zod` được thêm cho HW2 (kiểm tra đầu vào nghiêm ngặt theo đề); quy tắc 16 yêu cầu hỏi trước nên mục này ghi nhận quyết định.
+
 ## 3. Quy tắc rút ra (đưa vào project-rules.md)
 
 1. Mọi test mới phải được chứng minh sẽ đỏ khi code sai (kiểm tra đột biến) trước khi tin.
@@ -135,3 +191,6 @@ Nhận xét chung: nhóm lỗi nguy hiểm nhất là test "xanh giả", tức t
 6. Tác vụ bất đồng bộ gắn trạng thái UI phải có test hoàn thành đảo thứ tự và test hủy.
 7. Endpoint ghi dữ liệu phải có test đồng thời; chứng minh bằng script chạy thật.
 8. Chạy `npm test` và `npm run lint` trước mỗi commit; không để `.env` vào Git.
+8. Tham số mặc định nuốt `undefined`; test biên có chủ ý phải dùng `'key' in options`.
+9. API ở bản preview phải đối chiếu tài liệu hiện hành, slide có thể đã cũ.
+10. Test focus và hành vi bàn phím phải chuyển focus đi chỗ khác trước khi kiểm tra focus quay lại.
