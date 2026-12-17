@@ -17,6 +17,10 @@ vi.mock('./homework/hw2-webmcp/Homework2Copilot.jsx', () => ({
   Homework2Copilot: () => <h1>Homework 2 page</h1>,
 }));
 
+vi.mock('./homework/hw3-adaptive-chat/Homework3Chat.jsx', () => ({
+  Homework3Chat: () => <h1>Homework 3 page</h1>,
+}));
+
 afterEach(() => {
   delete document.documentElement.dataset.theme;
   vi.unstubAllGlobals();
@@ -149,5 +153,22 @@ describe('App routes', () => {
     expect(
       screen.getByRole('link', { name: 'Homework 2: Evidence & Chat Copilot' }),
     ).toHaveAttribute('href', '/homework-2');
+  });
+
+  it('renders the homework 3 chat workspace at /homework-3', () => {
+    renderAt('/homework-3');
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Homework 3 page' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText('Lab 5 - 24520180')).not.toBeInTheDocument();
+  });
+
+  it('home links to the homework 3 chat workspace', () => {
+    renderAt('/');
+
+    expect(
+      screen.getByRole('link', { name: 'Homework 3: Adaptive Chat Workspace' }),
+    ).toHaveAttribute('href', '/homework-3');
   });
 });
