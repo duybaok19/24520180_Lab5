@@ -155,14 +155,16 @@ function RoomSession({ roomId, user }) {
       {historyStatus === 'loading' && <p>Đang tải tin nhắn</p>}
       {historyStatus === 'error' && <p role="alert">Không tải được tin nhắn</p>}
 
-      <ul role="log" aria-live="polite">
-        {messages.map(({ _id, senderName, text: messageText, createdAt }) => (
-          <li key={_id}>
-            <strong>{senderName}</strong> <span>{messageText}</span>{' '}
-            <time dateTime={createdAt}>{formatTime(createdAt)}</time>
-          </li>
-        ))}
-      </ul>
+      <div role="log" aria-live="polite">
+        <ul>
+          {messages.map(({ _id, senderName, text: messageText, createdAt }) => (
+            <li key={_id}>
+              <strong>{senderName}</strong> <span>{messageText}</span>{' '}
+              <time dateTime={createdAt}>{formatTime(createdAt)}</time>
+            </li>
+          ))}
+        </ul>
+      </div>
 
       <form onSubmit={handleSubmit}>
         <input
