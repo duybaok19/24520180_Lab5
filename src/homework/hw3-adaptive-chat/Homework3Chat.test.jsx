@@ -87,8 +87,8 @@ describe('Homework3Chat', () => {
     const user = userEvent.setup();
     renderPage();
     await user.click(toggle());
-    await user.click(screen.getByRole('button', { name: 'Community Appeal Hub' }));
-    await user.click(toggle());
+    screen.getByRole('button', { name: 'Phòng chiến thuật' }).focus();
+    expect(document.activeElement).not.toBe(toggle());
 
     await user.keyboard('{Escape}');
 
