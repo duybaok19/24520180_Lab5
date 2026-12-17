@@ -304,18 +304,29 @@ describe('ChatRoom', () => {
     expect(JSON.parse(requests('POST')[0][1].body)).toStrictEqual({ text: 'Hello' });
   });
 
-  it.each([
-    ['empty', ''],
-    ['whitespace-only', '   '],
-  ])('disables sending for an %s textbox', async (_label, text) => {
+  it('disables sending while the textbox is empty and enables it after typing', async () => {
     const user = userEvent.setup();
     renderRoom();
     signIn();
     await waitForHistory();
 
-    await user.type(textbox(), text);
+    expect(textbox().value).toBe('');
+    expect(sendButton().disabled).toBe(true);
 
-    expect(textbox().value).toBe(text);
+    await user.type(textbox(), 'a');
+
+    expect(sendButton().disabled).toBe(false);
+  });
+
+  it('keeps sending disabled for a whitespace-only textbox until real text is added', async () => {
+    const user = userEvent.setup();
+    renderRoom();
+    signIn();
+    await waitForHistory();
+
+    await user.type(textbox(), '   ');
+
+    expect(textbox().value).toBe('   ');
     expect(sendButton().disabled).toBe(true);
 
     await user.type(textbox(), 'a');
