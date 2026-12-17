@@ -8,7 +8,9 @@ const BASE_URL = 'http://localhost:3001';
 const ROOM_ID = 'appeal-hub';
 const MESSAGE = 'Please review my appeal';
 
-const makePost = ({ token = 'token-1', fetchFn = vi.fn(async () => ({ status: 201 })) } = {}) => {
+const makePost = (options = {}) => {
+  const token = 'token' in options ? options.token : 'token-1';
+  const fetchFn = options.fetchFn ?? vi.fn(async () => ({ status: 201 }));
   const getIdToken = vi.fn(async () => token);
   return {
     fetchFn,
