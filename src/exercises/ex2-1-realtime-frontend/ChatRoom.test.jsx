@@ -237,6 +237,19 @@ describe('ChatRoom', () => {
     });
   });
 
+  it('keeps list items inside a real list so assistive technology reads them as a list', async () => {
+    stubFetch({ get: async () => okResponse([makeMessage({ _id: 'm1', createdAt: at(1) })]) });
+    renderRoom();
+    signIn();
+    await waitForHistory();
+
+    const log = screen.getByRole('log');
+    expect(log.tagName).not.toBe('UL');
+    const list = within(log).getByRole('list');
+    expect(list.tagName).toBe('UL');
+    expect(within(list).getAllByRole('listitem')).toHaveLength(1);
+  });
+
   it.each([
     ['the request rejects', () => Promise.reject(new Error('network down'))],
     ['the response is not ok', async () => failedResponse(500)],
