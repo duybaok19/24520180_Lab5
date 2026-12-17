@@ -29,6 +29,9 @@
 
 ## WebMCP tools
 - `searchEvidenceClips` ({ player: string, 1 to 60 characters }): read-only, returns up to 20 clips. Safe to call without asking.
+- `queryEvidenceTelemetry` ({ reelId: 24-character hex string }): read-only, returns fps, recoil, sync offset and HUD state of one reel. Safe to call without asking.
+- `compareBanTimeline` ({ reelId }): read-only, returns the gap in seconds between the ban and the proof capture. Safe to call without asking.
+- `draftCommunityAppeal` ({ reelId, summary: 10 to 500 characters, verifiedData?: { fps, syncOffsetMs } }): changes data. The user must confirm in a dialog before the draft is staged; if the user declines nothing is saved.
 - `sendSupportMessage` ({ roomId, message }): changes data. The browser shows a confirmation dialog to the human user for every call. If the user declines, nothing is sent.
 
 ## Rate limits
