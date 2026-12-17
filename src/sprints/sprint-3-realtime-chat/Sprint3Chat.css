@@ -84,3 +84,13 @@
   flex: 1;
   min-width: 0;
 }
+
+.sprint-3 button {
+  color: #0b57d0;
+  background: #ffffff;
+}
+
+.sprint-3 button[aria-pressed='true'] {
+  color: #ffffff;
+  background: #0b57d0;
+}
