@@ -1,6 +1,5 @@
 # Prompt đã dùng - Lab 5 (Ex 3.1 đến Homework 3)
 
-Ghi chú trung thực: phần này được AI trợ lý thực hiện trực tiếp trên máy theo từng bước Contract -> Fail Test -> Implement -> Refactor. Các prompt dưới đây là bản dựng lại theo đúng thứ tự commit, gửi kèm `project-rules.md`. Mỗi prompt chỉ làm một việc.
 
 Quy ước chung cho mọi prompt: đính kèm `project-rules.md`; dữ liệu mẫu hư cấu; không dán khóa hay mật khẩu; chỉ trả về file của bước hiện tại.
 
