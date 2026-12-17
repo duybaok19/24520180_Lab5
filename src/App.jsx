@@ -5,6 +5,7 @@ import { ReelsFeed } from './exercises/ex1-1-reels-frontend/ReelsFeed.jsx';
 import { Sprint1Dashboard } from './sprints/sprint-1-evidence-dashboard/Sprint1Dashboard.jsx';
 import { Sprint3Chat } from './sprints/sprint-3-realtime-chat/Sprint3Chat.jsx';
 import { Homework1Telemetry } from './homework/hw1-telemetry/Homework1Telemetry.jsx';
+import { Homework2Copilot } from './homework/hw2-webmcp/Homework2Copilot.jsx';
 
 const EXERCISES = [
   'Exercise 0.1: Pure useReducer và Split Context',
@@ -36,6 +37,9 @@ function Home() {
           <li>
             <Link to="/homework-1">Homework 1: Telemetry Reels</Link>
           </li>
+          <li>
+            <Link to="/homework-2">Homework 2: Evidence &amp; Chat Copilot</Link>
+          </li>
         </ul>
       </nav>
       <ul>
@@ -55,6 +59,7 @@ function App() {
       <Route path="/reels" element={<ReelsFeed reels={SAMPLE_REELS} />} />
       <Route path="/sprint-3" element={<Sprint3Chat />} />
       <Route path="/homework-1" element={<Homework1Telemetry />} />
+      <Route path="/homework-2" element={<Homework2Copilot />} />
       <Route path="*" element={<Home />} />
     </Routes>
   );
