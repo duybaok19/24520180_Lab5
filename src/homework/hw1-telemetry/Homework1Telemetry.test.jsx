@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -155,6 +155,33 @@ describe('Homework1Telemetry', () => {
 
     finish({ status: 'signed', endorsements: 3 });
     await waitFor(() => expect(button.disabled).toBe(false));
+  });
+
+  it('sends only one request when the button is clicked twice before the page re-renders', async () => {
+    signAppeal.mockReturnValue(new Promise(() => {}));
+    renderPage();
+    const button = signButton('Clip A1');
+
+    await act(async () => {
+      button.click();
+      button.click();
+    });
+
+    expect(signAppeal).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps each result on its own clip when the filter changes (stable keys)', async () => {
+    const user = userEvent.setup();
+    signAppeal.mockResolvedValue({ status: 'signed', endorsements: 3 });
+    renderPage();
+
+    await user.click(signButton('Clip A1'));
+    expect(within(articleOf('Clip A1')).getByRole('status').textContent).toBe('Đã ký, tổng 3 chữ ký');
+
+    await user.click(filterButton('Lọc theo người chơi', 'Bravo'));
+
+    expect(titles()).toStrictEqual(['Clip B1']);
+    expect(within(articleOf('Clip B1')).getByRole('status').textContent).toBe('');
   });
 
   it('aborts a pending request when the page unmounts', async () => {
