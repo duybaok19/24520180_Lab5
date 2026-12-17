@@ -13,6 +13,10 @@ vi.mock('./homework/hw1-telemetry/Homework1Telemetry.jsx', () => ({
   Homework1Telemetry: () => <h1>Homework 1 page</h1>,
 }));
 
+vi.mock('./homework/hw2-webmcp/Homework2Copilot.jsx', () => ({
+  Homework2Copilot: () => <h1>Homework 2 page</h1>,
+}));
+
 afterEach(() => {
   delete document.documentElement.dataset.theme;
   vi.unstubAllGlobals();
@@ -128,5 +132,22 @@ describe('App routes', () => {
     expect(
       screen.getByRole('link', { name: 'Homework 1: Telemetry Reels' }),
     ).toHaveAttribute('href', '/homework-1');
+  });
+
+  it('renders the homework 2 copilot page at /homework-2', () => {
+    renderAt('/homework-2');
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Homework 2 page' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText('Lab 5 - 24520180')).not.toBeInTheDocument();
+  });
+
+  it('home links to the homework 2 copilot page', () => {
+    renderAt('/');
+
+    expect(
+      screen.getByRole('link', { name: 'Homework 2: Evidence & Chat Copilot' }),
+    ).toHaveAttribute('href', '/homework-2');
   });
 });
