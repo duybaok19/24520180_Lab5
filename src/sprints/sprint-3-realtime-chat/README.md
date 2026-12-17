@@ -12,6 +12,7 @@
 - Hợp nhất theo `_id`: không bao giờ có hai tin cùng `_id` (tin vừa gửi xong rồi lại đến qua Pusher, hoặc tin đến trong lúc lịch sử đang tải). Sắp xếp tăng dần theo `createdAt`.
 - Đổi `roomId`: xóa tin của phòng cũ, tải lại lịch sử, hủy request đang chờ của phòng cũ.
 - Gỡ component: hủy request đang chờ.
+- Đăng nhập thất bại (ví dụ đóng cửa sổ popup): hiện `role="alert"` "Không đăng nhập được" và vẫn ở trạng thái chưa đăng nhập.
 
 ## Giới hạn và bảo mật
 - Ô nhập có `maxLength` 1000.
