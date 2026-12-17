@@ -149,6 +149,16 @@ describe('compareBanTimeline', () => {
     expect(result.proofPredatesBan).toBe(false);
   });
 
+  it('reports a zero gap as not predating the ban', async () => {
+    const banLog = [{ reelId: REEL_A, bannedAt: '2026-09-23T10:15:00Z', proofCapturedAt: '2026-09-23T10:15:00Z' }];
+    const { byName, client } = setup({ banLog });
+
+    const result = await byName.compareBanTimeline.execute({ reelId: REEL_A }, client);
+
+    expect(result.deltaSeconds).toBe(0);
+    expect(result.proofPredatesBan).toBe(false);
+  });
+
   it('rejects a reel without a ban record', async () => {
     const { byName, client } = setup();
 
@@ -251,6 +261,17 @@ describe('draftCommunityAppeal', () => {
 
     expect(askUser).toHaveBeenCalledWith({ reelId: REEL_A, summary: 'Hello there,\nfriend' });
     expect(stageAppeal.mock.calls[0][0].summary).toBe('Hello there,\nfriend');
+  });
+
+  it('keeps tabs and removes other control characters such as carriage returns and DEL', async () => {
+    const { byName, client, stageAppeal } = setup();
+
+    await byName.draftCommunityAppeal.execute(
+      { reelId: REEL_A, summary: 'Line one\tTabbed\r\u007F end' },
+      client,
+    );
+
+    expect(stageAppeal.mock.calls[0][0].summary).toBe('Line one\tTabbed end');
   });
 
   it('rejects an unknown reel before asking the user', async () => {
