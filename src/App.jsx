@@ -3,6 +3,7 @@ import { Link, Route, Routes } from 'react-router';
 import { SAMPLE_REELS } from './exercises/ex1-1-reels-frontend/reelsData.js';
 import { ReelsFeed } from './exercises/ex1-1-reels-frontend/ReelsFeed.jsx';
 import { Sprint1Dashboard } from './sprints/sprint-1-evidence-dashboard/Sprint1Dashboard.jsx';
+import { Sprint3Chat } from './sprints/sprint-3-realtime-chat/Sprint3Chat.jsx';
 
 const EXERCISES = [
   'Exercise 0.1: Pure useReducer và Split Context',
@@ -28,6 +29,9 @@ function Home() {
           <li>
             <Link to="/reels">Demo Exercise 1.1: Reels</Link>
           </li>
+          <li>
+            <Link to="/sprint-3">Sprint 3: Phòng chat thời gian thực</Link>
+          </li>
         </ul>
       </nav>
       <ul>
@@ -45,6 +49,7 @@ function App() {
       <Route path="/" element={<Home />} />
       <Route path="/sprint-1" element={<Sprint1Dashboard />} />
       <Route path="/reels" element={<ReelsFeed reels={SAMPLE_REELS} />} />
+      <Route path="/sprint-3" element={<Sprint3Chat />} />
       <Route path="*" element={<Home />} />
     </Routes>
   );

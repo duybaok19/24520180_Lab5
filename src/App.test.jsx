@@ -5,6 +5,10 @@ import { MemoryRouter } from 'react-router';
 
 import App from './App.jsx';
 
+vi.mock('./sprints/sprint-3-realtime-chat/Sprint3Chat.jsx', () => ({
+  Sprint3Chat: () => <h1>Sprint 3 page</h1>,
+}));
+
 afterEach(() => {
   delete document.documentElement.dataset.theme;
   vi.unstubAllGlobals();
@@ -78,5 +82,30 @@ describe('App routes', () => {
     expect(
       screen.getByRole('link', { name: 'Demo Exercise 1.1: Reels' }),
     ).toHaveAttribute('href', '/reels');
+  });
+
+  it('renders the sprint 3 chat page at /sprint-3', () => {
+    renderAt('/sprint-3');
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Sprint 3 page' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText('Lab 5 - 24520180')).not.toBeInTheDocument();
+  });
+
+  it('home links to the sprint 3 chat page', async () => {
+    const user = userEvent.setup();
+    renderAt('/');
+
+    const link = screen.getByRole('link', {
+      name: 'Sprint 3: Phòng chat thời gian thực',
+    });
+    expect(link).toHaveAttribute('href', '/sprint-3');
+
+    await user.click(link);
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Sprint 3 page' }),
+    ).toBeInTheDocument();
   });
 });
