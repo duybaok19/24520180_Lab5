@@ -17,6 +17,8 @@
 - `POST /api/v2/rooms/:roomId/messages` (cần token): body `{ text }`. `senderUid` và `senderName` lấy từ `req.user`, `role` do server đặt là `user`; mọi `senderUid`, `role`, `senderName` trong body bị bỏ qua. Trả 201 với tài liệu vừa tạo.
 - `GET /api/v2/rooms/:roomId/messages` (cần token): trả tối đa 50 tin mới nhất của phòng, theo thứ tự cũ đến mới.
 - `roomId` hoặc `text` không hợp lệ: 400. Router KHÔNG gọi Pusher, việc phát tin là của Change Stream.
+- `senderName` lấy từ `req.user.name`; nếu token không có `name` thì dùng `Anonymous`; cắt còn tối đa 60 ký tự để không bị model từ chối.
+- Router nhận `{ Message, verifyIdToken }` và tự áp `createVerifyFirebaseToken` cho cả hai route; route định nghĩa đủ đường dẫn `/api/v2/rooms/:roomId/messages` và gắn bằng `app.use(router)`.
 
 ## `changeStream`
 - `Message.watch([{ $match: { operationType: 'insert' } }])`.
