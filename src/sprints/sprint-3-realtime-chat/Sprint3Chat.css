@@ -1,0 +1,86 @@
+.sprint-3 {
+  box-sizing: border-box;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #1a1a1a;
+  background-color: #ffffff;
+}
+
+.sprint-3 h1 {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.sprint-3 nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.sprint-3 header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.sprint-3 button, .sprint-3 input {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #5f6368;
+  border-radius: 0.5rem;
+  font: inherit;
+}
+
+.sprint-3 button {
+  min-width: 44px;
+  background-color: #ffffff;
+}
+
+.sprint-3 button[aria-pressed='true'] {
+  border-color: #0b3d91;
+  color: #ffffff;
+  background-color: #0b3d91;
+}
+
+.sprint-3 button:focus-visible, .sprint-3 input:focus-visible {
+  outline: 3px solid #0b57d0;
+  outline-offset: 2px;
+}
+
+.sprint-3 ul[role='log'] {
+  max-height: 50vh;
+  margin: 1rem 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.sprint-3 ul[role='log'] li {
+  overflow-wrap: anywhere;
+}
+
+.sprint-3 ul[role='log'] li + li {
+  margin-top: 0.75rem;
+}
+
+.sprint-3 [role='alert'] {
+  color: #b00020;
+}
+
+.sprint-3 form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.sprint-3 form input {
+  flex: 1;
+  min-width: 0;
+}
