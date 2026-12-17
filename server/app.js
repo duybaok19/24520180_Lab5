@@ -1,8 +1,9 @@
 import express from 'express';
 import cors from 'cors';
 import { createReelsRouter } from './exercises/ex1-2-atomic-inc/reelsRouter.js';
+import { createChatRouter } from './exercises/ex2-2-change-streams/chatRouter.js';
 
-export function createApp({ EvidenceReel, corsOrigin }) {
+export function createApp({ EvidenceReel, Message, verifyIdToken, corsOrigin }) {
   const app = express();
 
   if (corsOrigin) {
@@ -11,6 +12,10 @@ export function createApp({ EvidenceReel, corsOrigin }) {
 
   app.use(express.json());
   app.use(createReelsRouter({ EvidenceReel }));
+
+  if (Message && verifyIdToken) {
+    app.use(createChatRouter({ Message, verifyIdToken }));
+  }
 
   app.use((req, res) => {
     res.status(404).json({ error: 'Not found' });
