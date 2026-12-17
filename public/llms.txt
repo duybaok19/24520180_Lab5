@@ -4,7 +4,7 @@
 > This file tells AI agents what the site's API does, how often it may be called, and what an agent must never do.
 
 ## Overview
-- Frontend: React 19 single page app (routes: /, /sprint-1, /reels, /sprint-3).
+- Frontend: React 19 single page app (routes: /, /sprint-1, /reels, /sprint-3, /homework-1, /homework-2, /homework-3).
 - API: Express 5 + MongoDB, base URL is the server origin (local development: http://localhost:3001).
 - Real time: Pusher channels, one channel per room.
 - Agent tools: WebMCP tools registered on document.modelContext while the page is open.
@@ -17,7 +17,7 @@
 
 ### POST /api/v2/rooms/:roomId/messages
 - Authentication: header `Authorization: Bearer <Firebase ID token>`. Missing token: 401 { "error": "Missing token" }. Invalid token: 401 { "error": "Unauthorized" }.
-- roomId: lowercase letters, digits and "-", 1 to 40 characters (for example `appeal-hub`, `hen-ho`).
+- roomId: lowercase letters, digits and "-", 1 to 40 characters (for example `appeal-hub`, `tactical-room`).
 - Body: { "text": string }, 1 to 1000 characters after trimming.
 - 201: the stored message. 400: invalid room or text. The sender is always taken from the token; sender fields in the body are ignored.
 
