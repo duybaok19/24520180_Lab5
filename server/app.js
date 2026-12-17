@@ -2,9 +2,21 @@ import express from 'express';
 import cors from 'cors';
 import { createReelsRouter } from './exercises/ex1-2-atomic-inc/reelsRouter.js';
 import { createChatRouter } from './exercises/ex2-2-change-streams/chatRouter.js';
+import { createSignaturesRouter } from './homework/hw1-signatures/signaturesRouter.js';
 
-export function createApp({ EvidenceReel, Message, verifyIdToken, corsOrigin }) {
+export function createApp({
+  EvidenceReel,
+  Message,
+  AppealSignature,
+  verifyIdToken,
+  corsOrigin,
+  trustProxy,
+}) {
   const app = express();
+
+  if (trustProxy !== undefined) {
+    app.set('trust proxy', trustProxy);
+  }
 
   if (corsOrigin) {
     app.use(cors({ origin: corsOrigin }));
@@ -15,6 +27,10 @@ export function createApp({ EvidenceReel, Message, verifyIdToken, corsOrigin }) 
 
   if (Message && verifyIdToken) {
     app.use(createChatRouter({ Message, verifyIdToken }));
+  }
+
+  if (AppealSignature && verifyIdToken) {
+    app.use(createSignaturesRouter({ AppealSignature, EvidenceReel, verifyIdToken }));
   }
 
   app.use((req, res) => {
