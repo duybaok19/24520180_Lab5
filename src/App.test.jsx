@@ -9,6 +9,10 @@ vi.mock('./sprints/sprint-3-realtime-chat/Sprint3Chat.jsx', () => ({
   Sprint3Chat: () => <h1>Sprint 3 page</h1>,
 }));
 
+vi.mock('./homework/hw1-telemetry/Homework1Telemetry.jsx', () => ({
+  Homework1Telemetry: () => <h1>Homework 1 page</h1>,
+}));
+
 afterEach(() => {
   delete document.documentElement.dataset.theme;
   vi.unstubAllGlobals();
@@ -107,5 +111,22 @@ describe('App routes', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: 'Sprint 3 page' }),
     ).toBeInTheDocument();
+  });
+
+  it('renders the homework 1 telemetry page at /homework-1', () => {
+    renderAt('/homework-1');
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Homework 1 page' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText('Lab 5 - 24520180')).not.toBeInTheDocument();
+  });
+
+  it('home links to the homework 1 telemetry page', () => {
+    renderAt('/');
+
+    expect(
+      screen.getByRole('link', { name: 'Homework 1: Telemetry Reels' }),
+    ).toHaveAttribute('href', '/homework-1');
   });
 });
